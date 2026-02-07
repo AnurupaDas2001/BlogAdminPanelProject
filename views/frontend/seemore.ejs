@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<%-include('./layouts/header')%>
+<body>
+    
+    <div class="banner-body abt">
+        <div class="container">
+
+    <%-include('./layouts/navbar')%>
+
+<div class="single-page-artical">
+    <div class="article-content">
+  <h3><%= blog.title %></h3>
+  <img class="img-responsive" src="/<%= blog.image %>" alt="<%= blog.title %>" height="100px"/>
+  <p><%= blog.content %></p>
+</div>
+
+<!-- <div class="article-links">
+  <ul>
+    <li><small></small><span><%= blog.createdAt.toLocaleDateString() %></span></li>
+    <li><a href="#"><small class="admin"></small><span><%= blog.author %></span></a></li>
+
+    <li><a href="#"><small class="posts"></small><span>View posts</span></a></li>
+    <li><a href="#"><small class="link"></small><span>permalink</span></a></li>
+  </ul>
+</div> -->
+
+<div class="artical-links">
+                    <ul>
+                        <li><small> </small><span>June 30, 2015</span></li>
+                        <li><a href="#"><small class="admin"> </small><span><%= blog.author %></span></a></li>
+                        <li><a href="#"><small class="no"> </small><span>No comments</span></a></li>
+                        <li><a href="#"><small class="posts"> </small><span>View posts</span></a></li>
+                        <li><a href="#"><small class="link"> </small><span>permalink</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="comment-grid-top">
+                    <h3>Responses</h3>
+
+                       <% if (data && data.length > 0) { %>
+                            <% for (let comment of data) { %>
+                    <div class="comments-top-top">
+                         
+                        <div class="top-comment-left">
+                            <a href="#"><img class="img-responsive" src="/<%=comment.image%>" alt=""></a>
+                        </div>
+                        <div class="top-comment-right">
+                            <ul>
+                                <li><span class="left-at"><a href="#"><%=comment.name%></a></span></li>
+                                <li><span class="right-at">June 30, 2015 at 10.30am</span></li>
+                                <li><a class="reply" href="#">REPLY</a></li>
+                            </ul>
+                            <p><%=comment.message%></p>
+                        </div>
+                         
+                        <div class="clearfix"> </div>
+                        
+                    </div>
+                    <%}}%>
+                </div>
+            
+ <div class="artical-commentbox">
+                    <h3>leave a comment</h3>
+                    <% if (message && message.length> 0) { %>
+                            <div class="alert alert-warning" style="margin-top: 20px;">
+                                    <%= message %>
+                            </div>
+                            <% } %>
+       <div class="table-form">
+       <form action="/seemore/<%= blog._id %>/comment" method="POST" enctype="multipart/form-data">
+        <div>
+        <label for="name"></label>
+        <input type="text" class="textbox" id="name" name="name" value="Name"
+               onfocus="this.value='';" 
+               onblur="if (this.value == '') {this.value = 'Enter Name';}">
+         </div>
+
+        <div >
+        <label for="email"></label>
+        <input type="text" class="textbox" id="email" name="email" value="Email" 
+               onfocus="this.value='';" 
+               onblur="if (this.value == '') {this.value = 'Email';}">
+         </div>
+
+        <div>
+            <label for="phone"></label>
+            <input type="text" class="textbox" id="phone" name="phone" value="Phone" 
+                   onfocus="this.value='';" 
+                   onblur="if (this.value == '') {this.value = 'Phone number';}">
+        </div>
+
+        <div>
+            <label for="message"></label>
+            <textarea id="message" name="message" 
+                      onfocus="this.value='';" 
+                      onblur="if (this.value == '') {this.value = 'Message';}">Message</textarea>
+        </div>
+          <div class="mb-4">
+                 <label for="image" class="form-label"></label>
+            <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                            </div>
+
+        <input type="submit" value="Send">
+        </form>
+
+
+                </div>
+                </div>
+            </div>
+            <!-- single -->
+        </div>
+    </div>
+
+    <%-include('./layouts/header')%>
+
+
+
+</body>
+</html>

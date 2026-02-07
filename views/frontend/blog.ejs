@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%- include('./layouts/header') %>
+
+<body>
+   
+ <div class="banner-body page">
+        <div class="container">
+            <%- include('./layouts/navbar') %>
+
+            <!-- Blog Input Section -->
+
+            <div class="blog pages" >
+                <div class=" row justify-content-center">
+                   
+                        
+                            <div class="div mt-4" style="margin-top: 20px;">
+                                <h3 class="ghj text-center mt-4">Create New Blog</h3>
+                            </div>
+                           
+                            <% if (message && message.length> 0) { %>
+                            <div class="alert alert-warning" style="margin-top: 20px;">
+                                    <%= message %>
+                            </div>
+                            <% } %>
+                                <form action="/createblog" method="POST" class="newsletter" enctype="multipart/form-data" style="padding: 30px;">
+                                    
+                                        <!-- Left Column: Text Inputs -->
+                                        
+                                            <!-- Blog Title -->
+                                            <div class="mb-4">
+                                                <label for="title" class="form-label">Blog Title</label>
+                                                <input type="text" class="form-control" id="title" name="title" placeholder="Enter blog title" required>
+                                            </div>
+                                                     
+                                                <div class="mb-4">
+                                                <label for="author" class="form-label">Blog Author</label>
+                                                <input type="text" class="form-control" id="author" name="author" placeholder="Enter author name" required>
+                                            </div>
+
+                                            <!-- Blog Subtitle -->
+                                            <div class="mb-4">
+                                                <label for="subtitle" class="form-label">Blog Subtitle</label>
+                                                <input type="text" class="form-control" id="subtitle" name="subtitle" placeholder="Enter blog subtitle">
+                                            </div>
+
+                                            <!-- Blog Content -->
+                                            <div class=" mb-4" style="margin-bottom: 20px;">
+                                                <label for="content" class="form-label">Blog Content</label>
+                                                <textarea class="form-control" id="content" name="content" rows="8" placeholder="Write your blog here..."></textarea>
+                                            </div>
+                                                 
+                                             <div class="mb-4">
+                                                <label for="image" class="form-label">Blog Cover Image</label>
+                                                <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                                            </div>
+                                        
+
+                                    <!-- Submit Button -->
+                                    <div class="text-center m-4 p-4" style="margin: 20px;">
+                                        <button type="submit" class="btn btn-success">Publish Blog</button>
+                                    </div>
+                                </form>
+                           
+                       
+                   
+                </div>
+            </div>
+            <!-- End Blog Input Section -->
+        </div>
+    </div>
+
+   
+
+    <%- include('./layouts/footer') %>
+</body>
+</html>

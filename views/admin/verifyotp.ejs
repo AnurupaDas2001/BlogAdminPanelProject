@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <%- include('./layouts/head') %>
+</head>
+
+<body class="d-flex align-items-center justify-content-center" style="min-height:100vh; background: linear-gradient(135deg, #e0ffbb, #f1b5b5);">
+
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+
+        <div class="card shadow-lg p-4">
+          <div class="text-center mb-3">
+            <h2 class="h4 mb-1">OTP Verification</h2>
+            <p class="text-muted">Enter the 6-digit code sent to your email</p>
+          </div>
+                    <% if (message && message.length > 0) { %>
+                                       <div class="alert alert-warning">
+                                        <%= message[0] %>
+                                        </div>
+                                       <% } %>
+
+          <form action="/admin/verifyotp" method="post">
+            
+
+            <div class="mb-3">
+              <input type="email" name="email" class="form-control" placeholder="Your Email">
+            </div>
+
+            <div class="mb-3">
+              <input type="text" name="otp"
+                class="form-control text-center" placeholder="Enter OTP">
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Verify</button>
+            <div class="text-center text-muted mt-2">
+              <small>Didn't receive it? Check spam or try again.</small>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap core JavaScript-->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <script src="js/sb-admin-2.min.js"></script>
+
+</body>
+
+</html>

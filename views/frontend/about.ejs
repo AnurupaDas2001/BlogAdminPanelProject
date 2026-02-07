@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+
+<%-include('./layouts/header')%>
+
+    <body>
+        <!-- banner-body -->
+        <div class="banner-body abt">
+            <div class="container">
+                <!-- header -->
+                <div class="header">
+                    <%-include('./layouts/navbar')%>
+
+                        <!-- search-scripts -->
+                        <script src="/frontend/js/classie.js"></script>
+                        <script src="/frontend/js/uisearch.js"></script>
+                        <script>
+                            new UISearch(document.getElementById('sb-search'));
+                        </script>
+                        <!-- //search-scripts -->
+                </div>
+                <!-- //header -->
+                <!-- about-page -->
+                <div class="about">
+                    <div class="about-text">
+                        <h3>About Us</h3>
+                    </div>
+                    <% if(aboutInfo){ %>
+                        <div class="about-info">
+                            <h4>
+                                <%= aboutInfo.infoTitle %>
+                            </h4>
+                            <p>
+                                <%= aboutInfo.infoContent %>
+                            </p>
+                            <div class="col-md-5 about-info-left">
+                                <img src="<%= aboutInfo.infoImage %>" alt="" />
+                            </div>
+                            <div class="col-md-7 about-info-right">
+                                <h4>
+                                    <%= aboutInfo.infoSubtitle %>
+                                </h4>
+                                <p>
+                                    <%= aboutInfo.infoSecondContent %>
+                                </p>
+                            </div>
+                            <div class="clearfix"> </div>
+
+                        </div>
+                        <% } %>
+                            <div class="about-grid">
+                                <% aboutGrids.forEach(grid=> { %>
+                                    <div class="col-md-4 about-text-info">
+                                        <h4>
+                                            <%= grid.gridTitle %>
+                                        </h4>
+                                        <h5>
+                                            <%= grid.gridSubtitle %>
+                                        </h5>
+                                        <p class="about-pgh">
+                                            <%= grid.gridContent %>
+                                        </p>
+                                    </div>
+                                    <% }) %>
+                                        
+                                        <div class="clearfix"> </div>
+                            </div>
+                            <div class="about-team">
+                                <div class="about-text">
+                                    <h3 class="ind">Our Professionals</h3>
+                                </div>
+                                <div class="row">
+                                    <% aboutTeams.forEach(team=> { %>
+                                        <div class="col-sm-6 col-md-3 about-team-grids">
+                                            <div class="thumbnail">
+                                                <img src="<%= team.teamImage %>" alt="" class="img-responsive" />
+                                                <div class="caption">
+                                                    <h4><a href="#">
+                                                            <%= team.teamTitle %>
+                                                        </a></h4>
+                                                    <p>
+                                                        <%= team.teamSubtitle %>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <% }) %>
+                                            
+                                            <div class="clearfix"> </div>
+                                </div>
+                            </div>
+                            <div class="advantages">
+                                <h3>Our Advantages</h3>
+                                <div class="advantag-main">
+
+                                    <% for(let i=0; i < aboutAdvantages.length; i +=2) { %>
+                                        <div class="<%= i % 4 === 0 ? 'advan-top' : 'advan-bott' %>">
+
+                                            <!-- Left Advantage -->
+                                            <% if(aboutAdvantages[i]) { %>
+                                                <div class="col-md-6 advantage-left">
+                                                    <div class="col-md-4 advan-img">
+                                                        <% if(aboutAdvantages[i].advantageImage){ %>
+                                                            <img src="<%= aboutAdvantages[i].advantageImage %>"
+                                                                class="img-fluid" alt="">
+                                                            <% } %>
+                                                    </div>
+                                                    <div class="col-md-8 advan-text">
+                                                        <h4><a href="#">
+                                                                <%= aboutAdvantages[i].advantageTitle %>
+                                                            </a></h4>
+                                                        <p>
+                                                            <%= aboutAdvantages[i].advantageSubtitle %>
+                                                        </p>
+                                                    </div>
+                                                    <div class="clearfix"></div>
+                                                </div>
+                                                <% } %>
+
+                                                    <!-- Right Advantage -->
+                                                    <% if(aboutAdvantages[i+1]) { %>
+                                                        <div class="col-md-6 advantage-right">
+                                                            <div class="col-md-4 advan-img">
+                                                                <% if(aboutAdvantages[i+1].advantageImage){ %>
+                                                                    <img src="<%= aboutAdvantages[i+1].advantageImage %>"
+                                                                        class="img-fluid" alt="">
+                                                                    <% } %>
+                                                            </div>
+                                                            <div class="col-md-8 advan-text">
+                                                                <h4><a href="#">
+                                                                        <%= aboutAdvantages[i+1].advantageTitle %>
+                                                                    </a></h4>
+                                                                <p>
+                                                                    <%= aboutAdvantages[i+1].advantageSubtitle %>
+                                                                </p>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                        </div>
+                                                        <% } %>
+
+                                                            <div class="clearfix"></div>
+                                        </div>
+                                        <% } %>
+
+                                </div>
+                            </div>
+                </div>
+                <!-- //about-page -->
+            </div>
+        </div>
+        <!-- footer -->
+        <%-include('./layouts/footer')%>
+            <!-- //for bootstrap working -->
+    </body>
+
+</html>

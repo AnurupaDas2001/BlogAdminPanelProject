@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%-include('./layouts/head')%>
+
+    <body id="page-top">
+
+        <!-- Page Wrapper -->
+        <div id="wrapper">
+
+            <!-- Sidebar -->
+
+            <%-include('./layouts/sidebar')%>
+
+                <!-- End of Sidebar -->
+
+                <!-- Content Wrapper -->
+                <div id="content-wrapper" class="d-flex flex-column">
+
+                    <!-- Main Content -->
+                    <div id="content">
+
+                        <!-- navbar -->
+                        <%-include('./layouts/topbar')%>
+                            <!-- End of navbar -->
+
+                            <!-- Begin Page Content -->
+                            <div class="container-fluid">
+
+                                <!-- Page Heading -->
+                                <h1 class="h3 mb-2 text-gray-800">Content List</h1>
+
+                                <% if (message && message.length> 0) { %>
+                                    <div class="alert alert-primary">
+                                        <p>
+                                            <%= message %>
+                                        </p>
+                                    </div>
+                                    <% } %>
+
+                                        <a href="/admin/content/addpage" class="btn btn-primary my-4">Add Content</a>
+
+                                        <div class="row row-cols-1 row-cols-md-4">
+                                            <!-- Contents -->
+                                            <% if(contents && contents.length>0){%>
+                                                <%for(content of contents){%>
+                                                    <div class="col-md-4">
+                                                        <div class="card shadow mb-4 mr-3">
+                                                            <div class="card-header py-3">
+                                                                <div>
+                                                                    <img src="/<%=content.image%>"
+                                                                        class="d-block w-100 img-fluid"
+                                                                        style="height: 15rem; width: 15rem;" alt="Content Image">
+                                                                </div>
+                                                            </div>
+                                                            <div class="card-body">
+                                                                <p class="card-text">
+                                                                    <%= content.content %>
+                                                                </p>
+
+                                                                <div class="div">
+                                                                    <a href="/admin/content/editpage/<%=content._id%> "
+                                                                        class="btn btn-success mb-3">Edit</a>
+                                                                    <a href="/admin/content/delete/<%=content._id%>"
+                                                                        class="btn btn-danger mb-3">Delete</a>
+                                                                </div>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                <%}%>
+                                            <%}else{%>
+                                                <p class="text-center">No data found</p>
+                                            <%}%>
+
+                                        </div>
+                                        <!-- /.container-fluid -->
+
+                            </div>
+                            <!-- End of Main Content -->
+
+                            <%-include('./layouts/footer')%>
+
+    </body>
+
+</html>
